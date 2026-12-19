@@ -38,6 +38,8 @@ Este repositorio incluye `railway.json` y `Dockerfile.railway`. El servicio web 
 5. En **Networking**, genera un dominio público para el servicio web. Pon su URL HTTPS completa en `APP_URL`, sin barra final. El contenedor aplicará las migraciones al arrancar.
 6. Adjunta un volumen al servicio web con ruta `/var/www/html/storage/app` para conservar firmas, formatos y respaldos entre despliegues. La base PostgreSQL mantiene sus datos en su propio servicio.
 
+Para crear un administrador en una base vacía, configura temporalmente `INITIAL_ADMIN_DNI` (8 dígitos), `INITIAL_ADMIN_EMAIL`, `INITIAL_ADMIN_PASSWORD` (mínimo 12 caracteres) y, si quieres, `INITIAL_ADMIN_NOMBRES` e `INITIAL_ADMIN_APELLIDOS`. El arranque crea esa cuenta solo si todavía no existe ningún usuario. Después del primer arranque correcto, elimina `INITIAL_ADMIN_PASSWORD` de Railway. No pongas esa contraseña en GitHub.
+
 La base nueva no contiene usuarios. No ejecutes `db:seed` en producción: el seeder de desarrollo crea cuentas con contraseñas conocidas. Para usar los registros locales, hace falta una migración de datos separada y autorizada.
 
 El plan de prueba tiene un saldo limitado. Revisa **Usage** para evitar que el servicio y PostgreSQL consuman el crédito antes de los 30 días.

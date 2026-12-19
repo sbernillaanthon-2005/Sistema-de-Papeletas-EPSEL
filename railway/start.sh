@@ -16,4 +16,5 @@ chown -R www-data:www-data storage bootstrap/cache
 envsubst '${PORT}' < /etc/nginx/templates/epsel.conf.template > /etc/nginx/conf.d/epsel.conf
 php artisan optimize
 php artisan migrate --force
+php artisan epsel:bootstrap-admin
 exec supervisord -c /etc/supervisor/conf.d/epsel.conf
