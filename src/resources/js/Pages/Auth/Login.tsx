@@ -2,7 +2,7 @@ import LoginIcon from "@/Components/LoginIcon";
 import LoginLayout from "@/Layouts/LoginLayout";
 import { Head, Link, useForm } from "@inertiajs/react";
 import { CSSProperties, FormEventHandler, useEffect, useState } from "react";
-import mascot from "../../../images/EPSEL-saludo-transparente.gif";
+import epselLogo from "../../../images/logo-epsel.avif";
 
 function DropLetters({ text, delay = 0 }: { text: string; delay?: number }) {
     return (
@@ -62,8 +62,8 @@ export default function Login({
                     <DropLetters text="de nuevo." delay={220} />
                 </h1>
                 <img
-                    src={mascot}
-                    alt="Mascota EPSEL saludando"
+                    src={epselLogo}
+                    alt="Logo de EPSEL"
                     className="login-mascot transition-transform duration-300 hover:scale-105"
                     width="210"
                     height="250"
