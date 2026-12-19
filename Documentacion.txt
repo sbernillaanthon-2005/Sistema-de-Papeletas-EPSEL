@@ -14,3 +14,16 @@ npm run build
 -------------------------------
 docker compose exec node npm run build
 --------------------------------------
+COMO SUBIR A GITHUB:
+1. Revisar qué archivos cambiaste
+git status
+ 
+2. Preparar los archivos para el envío (Staging)
+git add .
+
+3. Crear el "Commit" (Guardar una foto de tus cambios con un mensaje)
+
+git commit -m "Describe aqui brevemente que cambiaste"
+
+4. Subir los cambios a la rama main de GitHub
+git push origin main
