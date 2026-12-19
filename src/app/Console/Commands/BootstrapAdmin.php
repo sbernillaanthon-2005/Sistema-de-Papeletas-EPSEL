@@ -22,9 +22,9 @@ class BootstrapAdmin extends Command
             return self::SUCCESS;
         }
 
-        $dni = (string) env('INITIAL_ADMIN_DNI', '');
-        $password = (string) env('INITIAL_ADMIN_PASSWORD', '');
-        $email = (string) env('INITIAL_ADMIN_EMAIL', '');
+        $dni = (string) (getenv('INITIAL_ADMIN_DNI') ?: '');
+        $password = (string) (getenv('INITIAL_ADMIN_PASSWORD') ?: '');
+        $email = (string) (getenv('INITIAL_ADMIN_EMAIL') ?: '');
 
         if ($dni === '' && $password === '' && $email === '') {
             $this->info('Sin credenciales iniciales. Se omite la creación del administrador.');
@@ -41,8 +41,8 @@ class BootstrapAdmin extends Command
         DB::transaction(function () use ($dni, $password, $email): void {
             $area = Area::query()->firstOrCreate(['nombre' => 'Administración']);
             User::query()->create([
-                'nombres' => (string) env('INITIAL_ADMIN_NOMBRES', 'Administrador'),
-                'apellidos' => (string) env('INITIAL_ADMIN_APELLIDOS', 'EPSEL'),
+                'nombres' => (string) (getenv('INITIAL_ADMIN_NOMBRES') ?: 'Administrador'),
+                'apellidos' => (string) (getenv('INITIAL_ADMIN_APELLIDOS') ?: 'EPSEL'),
                 'dni' => $dni,
                 'email' => $email,
                 'password' => $password,
